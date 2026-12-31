@@ -20,7 +20,7 @@ import org.springframework.retry.annotation.EnableRetry;
  * </p>
  *
  * <p>
- * This application is built using Spring Boot 3.5.10 and Spring AI 1.1.2,
+ * This application is built using Spring Boot 4.1.0 and Spring AI 2.0.0,
  * leveraging
  * Java 25 features such as records, sealed classes, and virtual threads.
  * </p>

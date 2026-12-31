@@ -65,9 +65,11 @@ management:
   tracing:
     sampling:
       probability: 1.0  # Captures 100% of traces for development
-  otlp:
+  opentelemetry:
     tracing:
-      endpoint: http://localhost:4318/v1/traces # Standard OTLP HTTP port and path
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces # Standard OTLP HTTP port and path
   endpoints:
     web:
       exposure:
@@ -95,7 +97,7 @@ Once running, traces appear at `http://localhost:16686`.
 
 ## 5. Alternative OTLP Backends
 
-Since the project uses the standardized OTLP protocol, you can switch backends by only changing the `management.otlp.tracing.endpoint` in `application.yml`.
+Since the project uses the standardized OTLP protocol, you can switch backends by only changing the `management.opentelemetry.tracing.export.otlp.endpoint` in `application.yml`.
 
 ### 5.1 Self-Hosted (Open Source)
 - **Grafana Tempo**: Best if you already use Grafana/Prometheus. Allows "Metrics to Traces" jumping.
@@ -123,14 +125,14 @@ Traces are linked via a `TraceID` stored in a thread-safe context. If you spawn 
 Taint tags/labels with high cardinality (e.g., specific user IDs, timestamps) sparingly. High cardinality data can overwhelm metrics backends. Use `highCardinalityKeyValue` for data that should only appear in traces, and `lowCardinalityKeyValue` for data that should be available as metric labels.
 
 ### 6.3 Spring AI Support
-Spring AI `1.1.2` is already instrumented with Micrometer. By adding the dependencies, you automatically get spans for LLM calls (e.g., `openai.chat.completion`).
+Spring AI `2.0.0` is already instrumented with Micrometer. By adding the dependencies, you automatically get spans for LLM calls (e.g., `openai.chat.completion`).
 
 ### 6.4 Protocol Mismatch (gRPC vs HTTP)
 OpenTelemetry collectors (like Jaeger) usually listen on two different ports for OTLP:
 - **Port 4317**: gRPC protocol.
 - **Port 4318**: HTTP protocol.
 
-The `micrometer-tracing-bridge-otel` used in this project typically defaults to the OTLP **HTTP** sender. If you point it to the gRPC port (`4317`) without specifying the correct path, you will see `unexpected end of stream` or `EOFException` errors. 
+In Spring Boot 4, the OpenTelemetry bridge lives in `org.springframework.boot:spring-boot-micrometer-tracing-opentelemetry` (replacing `io.micrometer:micrometer-tracing-bridge-otel`) and typically defaults to the OTLP **HTTP** sender. If you point it to the gRPC port (`4317`) without specifying the correct path, you will see `unexpected end of stream` or `EOFException` errors. 
 
 **Correct configuration for HTTP:**
 - Endpoint: `http://localhost:4318/v1/traces`
