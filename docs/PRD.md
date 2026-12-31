@@ -286,7 +286,7 @@ gantt
 
 | Deliverable | Description |
 |-------------|-------------|
-| Project scaffold | Spring Boot 4.0.2, Java 25, Gradle/Maven, modular structure |
+| Project scaffold | Spring Boot 4.1.0, Java 25, Gradle/Maven, modular structure |
 | Agent shell | `AgentService` that accepts a message and returns a response |
 | Slack adapter | Inbound webhook listener + outbound message posting via Slack API |
 | Health check | Actuator health endpoint |
@@ -869,7 +869,7 @@ The heartbeat system runs periodic checks and maintains state:
 | **Flexible constructor bodies** | Validation before `super()` calls in adapter classes |
 | **Text blocks** | System prompts, tool descriptions, template strings |
 
-### 12.3 Spring Boot 4.0.2 Features Used
+### 12.3 Spring Boot 4.1.0 Features Used
 
 | Feature | Usage in OpenClaw4J |
 |---------|---------------------|
@@ -883,7 +883,7 @@ The heartbeat system runs periodic checks and maintains state:
 | **RestTestClient** | Modern API testing for webhook endpoints |
 | **Testcontainers `@ServiceConnection`** | Integration tests with PostgreSQL/PGVector |
 
-### 12.4 Spring AI 1.1.2 Features Used
+### 12.4 Spring AI 2.0.0 Features Used
 
 | Feature | Usage in OpenClaw4J |
 |---------|---------------------|

@@ -145,7 +145,7 @@ openclaw4j/
 │   │   ├── slack/                       # Slack implementation
 │   │   └── whatsapp/                    # WhatsApp Cloud API implementation
 │   ├── agent/                           # Agent core (planner, service, context)
-│   ├── config/                          # Configuration (AIConfig, SlackAppConfig)
+│   ├── config/                          # Configuration (ObservabilityConfig)
 │   ├── memory/                          # Memory management (ShortTermMemory)
 │   ├── tool/                            # Tool System (ToolRegistry, AITool)
 │   └── rag/                             # RAG (Vector Search & Indexing)
@@ -203,7 +203,7 @@ graph TD
 | **MVP-9** | Observability | Standardized tracing & metrics with OpenTelemetry | Done |
 | **MVP-10** | Enhanced Memory | Advanced memory curation, searching, and updates | Done |
 
-> See [docs/PRD.md](./PRD.md) for the full specification with detailed diagrams.
+> See [docs/PRD.md](./docs/PRD.md) for the full specification with detailed diagrams.
 
 ## Getting Started
 
