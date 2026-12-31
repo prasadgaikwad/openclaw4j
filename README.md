@@ -1,6 +1,6 @@
 # 🦞 OpenClaw4J
 
-> **An autonomous AI agent framework for Java** — built with Spring Boot 4.1.0, Spring AI 2.0.0, and Java 25.
+> **An autonomous AI agent framework for Java** — built with Spring Boot 4.2.1, Spring AI 2.1.1, and Java 25.
 
 OpenClaw4J is an intelligent agent that lives inside your messaging channels. Send it a message in natural language — it reads, understands, plans, and executes tasks using LLM reasoning, MCP tools, RAG retrieval, and layered persistent memory — then reports back in the same channel.
 
@@ -95,7 +95,7 @@ User receives agent response
 |---------|-------------|
 | **Multi-channel** | Slack (MVP), WhatsApp, Console → Discord |
 | **Agentic reasoning** | ReAct loop with LLM-powered planning |
-| **Resilience** | Automatic retries via **Spring Retry** and error feedback |
+| **Resilience** | Automatic retries via **Spring Resilience** (`@Retryable`) and error feedback |
 | **Observability** | Standardized tracing and metrics via **OpenTelemetry** and **Micrometer** |
 | **Compound Tasks** | Multi-step task planning and sequential tool orchestration |
 | **Local & MCP tools** | GitHub, Slack, Clock, Web Search (Tavily), Memory Curation, Notion |
@@ -122,8 +122,8 @@ Detailed documentation for each implemented feature can be found in the [**Featu
 | Component | Technology |
 |-----------|-----------|
 | Language | Java 25 (records, sealed types, virtual threads, structured concurrency) |
-| Framework | Spring Boot 4.1.0 (modular starters, declarative clients, `@Retryable`) |
-| AI | Spring AI 2.0.0 (ChatClient, OpenAI, Ollama, Tools) |
+| Framework | Spring Boot 4.2.1 (modular starters, declarative clients, `@Retryable`) |
+| AI | Spring AI 2.1.1 (ChatClient, OpenAI, Ollama, Tools) |
 | Tools | GitHub API, Slack Bolt SDK |
 | Vector Store | PGVector (PostgreSQL) |
 | Build | Gradle (Kotlin DSL) |
@@ -297,4 +297,4 @@ MIT
 
 ---
 
-*Built with ❤️ using Spring Boot 4.1.0, Spring AI 2.0.0, and Java 25.*
+*Built with ❤️ using Spring Boot 4.2.1, Spring AI 2.1.1, and Java 25.*

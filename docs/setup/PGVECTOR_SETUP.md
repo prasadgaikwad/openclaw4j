@@ -31,7 +31,7 @@ If you prefer not to install Postgres directly on your OS.
 
 1. **Run a PGVector-enabled image**:
    ```bash
-   docker run --name openclaw-pg -e POSTGRES_PASSWORD=mysecretpassword -p 5432:5432 -d pgvector/pgvector:pg18
+   docker run --name openclaw-pg -e POSTGRES_PASSWORD=mysecretpassword -p 5432:5432 -d pgvector/pgvector:pg19
    ```
    *Note: This image comes with the extension pre-installed.*
 
