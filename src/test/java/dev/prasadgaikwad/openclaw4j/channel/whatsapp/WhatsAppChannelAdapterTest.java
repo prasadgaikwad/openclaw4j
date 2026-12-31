@@ -34,10 +34,10 @@ class WhatsAppChannelAdapterTest {
                                 "test-access-token",
                                 "123456789",
                                 "test-verify-token",
-                                "v21.0");
+                                "v27.0");
 
                 var restClientBuilder = RestClient.builder()
-                                .baseUrl("https://graph.facebook.com/v21.0");
+                                .baseUrl("https://graph.facebook.com/v27.0");
 
                 mockServer = MockRestServiceServer.bindTo(restClientBuilder).build();
                 var restClient = restClientBuilder.build();
@@ -49,7 +49,7 @@ class WhatsAppChannelAdapterTest {
         @DisplayName("Should send text message to correct WhatsApp recipient")
         void sendMessage_shouldPostToCorrectRecipient() {
                 // Arrange
-                mockServer.expect(requestTo("https://graph.facebook.com/v21.0/123456789/messages"))
+                mockServer.expect(requestTo("https://graph.facebook.com/v27.0/123456789/messages"))
                                 .andExpect(method(HttpMethod.POST))
                                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                                 .andRespond(withSuccess("{\"messages\":[{\"id\":\"wamid.test\"}]}",
@@ -75,7 +75,7 @@ class WhatsAppChannelAdapterTest {
         void sendMessage_shouldHandleApiErrors(int statusCodeValue) {
                 // Arrange
                 var status = HttpStatus.valueOf(statusCodeValue);
-                mockServer.expect(requestTo("https://graph.facebook.com/v21.0/123456789/messages"))
+                mockServer.expect(requestTo("https://graph.facebook.com/v27.0/123456789/messages"))
                                 .andExpect(method(HttpMethod.POST))
                                 .andRespond(withStatus(status)
                                                 .contentType(MediaType.APPLICATION_JSON)

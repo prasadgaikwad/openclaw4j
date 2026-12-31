@@ -125,7 +125,7 @@ Traces are linked via a `TraceID` stored in a thread-safe context. If you spawn 
 Taint tags/labels with high cardinality (e.g., specific user IDs, timestamps) sparingly. High cardinality data can overwhelm metrics backends. Use `highCardinalityKeyValue` for data that should only appear in traces, and `lowCardinalityKeyValue` for data that should be available as metric labels.
 
 ### 6.3 Spring AI Support
-Spring AI `2.0.0` is already instrumented with Micrometer. By adding the dependencies, you automatically get spans for LLM calls (e.g., `openai.chat.completion`).
+Spring AI `2.1.1` is already instrumented with Micrometer. By adding the dependencies, you automatically get spans for LLM calls (e.g., `openai.chat.completion`).
 
 ### 6.4 Protocol Mismatch (gRPC vs HTTP)
 OpenTelemetry collectors (like Jaeger) usually listen on two different ports for OTLP:

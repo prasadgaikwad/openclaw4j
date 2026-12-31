@@ -43,7 +43,7 @@ class WhatsAppWebhookControllerTest {
                                 "test-access-token",
                                 "123456789",
                                 "my-secret-verify-token",
-                                "v21.0");
+                                "v27.0");
 
                 controller = new WhatsAppWebhookController(mockAgentService, mockAdapter, properties);
         }

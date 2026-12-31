@@ -1,6 +1,6 @@
 services:
   db:
-    image: pgvector/pgvector:pg18
+    image: pgvector/pgvector:pg19
     container_name: openclaw4j_db
     environment:
       POSTGRES_DB: openclaw4j

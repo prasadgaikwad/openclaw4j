@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.retry.annotation.EnableRetry;
+import org.springframework.resilience.annotation.EnableResilientMethods;
 
 /**
  * Entry point for the OpenClaw4J autonomous agent.
@@ -20,7 +20,7 @@ import org.springframework.retry.annotation.EnableRetry;
  * </p>
  *
  * <p>
- * This application is built using Spring Boot 4.1.0 and Spring AI 2.0.0,
+ * This application is built using Spring Boot 4.2.1 and Spring AI 2.1.1,
  * leveraging
  * Java 25 features such as records, sealed classes, and virtual threads.
  * </p>
@@ -39,7 +39,7 @@ import org.springframework.retry.annotation.EnableRetry;
  * @see <a href="README.md">README.md</a>
  * @see <a href="docs/PRD.md">Product Requirements Document</a>
  */
-@EnableRetry
+@EnableResilientMethods
 @EnableScheduling
 @SpringBootApplication
 public class OpenClaw4JApplication {

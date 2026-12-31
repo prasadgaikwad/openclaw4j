@@ -21,7 +21,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  *       access-token: ${WHATSAPP_ACCESS_TOKEN}
  *       phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID}
  *       verify-token: ${WHATSAPP_VERIFY_TOKEN}
- *       api-version: v21.0
+ *       api-version: v27.0
  * </pre>
  *
  * <h3>WhatsApp Cloud API Authentication:</h3>
@@ -37,7 +37,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  *                      number itself)
  * @param verifyToken   the webhook verification token (you define this; Meta
  *                      echoes it back)
- * @param apiVersion    the Graph API version to use (e.g., "v21.0")
+ * @param apiVersion    the Graph API version to use (e.g., "v27.0")
  *
  * @author Prasad Gaikwad
  * @see WhatsAppConfig
@@ -61,7 +61,7 @@ public record WhatsAppProperties(
      */
     public WhatsAppProperties {
         if (apiVersion == null || apiVersion.isBlank()) {
-            apiVersion = "v21.0";
+            apiVersion = "v27.0";
         }
     }
 }
